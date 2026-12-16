@@ -533,7 +533,7 @@ function vResumen(){
   var legend=STAGES.map(function(s,i){return '<span><i class="dot" style="background:'+STAGE_COL[i]+'"></i>'+s+' '+counts[i]+'</span>'}).join('');
   var last=sold.slice().sort(function(a,b){return (b.saleDate||'').localeCompare(a.saleDate||'')}).slice(0,3).map(function(p){
     return '<li><span>'+esc(p.name)+' <span class="sub">· '+esc(p.channel||'')+' · '+fdate(p.saleDate)+'</span></span><b>'+eur(p.salePrice)+'</b></li>'}).join('');
-  return '<div class="stack">'+tipsPanel()+
+  return '<div class="stack"><div class="bar-head"><h2>Resumen</h2></div>'+tipsPanel()+
     '<div class="tiles">'+
     '<div class="tile"><b>'+inProc.length+'</b><span>piezas en proceso</span></div>'+
     '<div class="tile"><b>'+fin.length+'</b><span>terminadas por vender</span></div>'+
@@ -599,10 +599,10 @@ function vVentas(){
     '<dl class="mini"><div><dt>Precio</dt><dd>'+eur(c.price)+'</dd></div><div><dt>Beneficio</dt><dd>'+eur(c.price-c.total)+'</dd></div></dl>'+
     '<div class="acts"><button class="btn sm primary" data-act="sell" data-id="'+p.id+'">Registrar venta</button><button class="btn sm ghost" data-act="piece-edit" data-id="'+p.id+'">Editar</button></div></article>'}).join('');
   var rows=sold.map(function(p){var pr=(p.salePrice||0)-(p.costAtSale||0);return '<tr><td>'+fdate(p.saleDate)+'</td><td>'+esc(p.name)+(p.buyer?' <span class="sub">· '+esc(p.buyer)+'</span>':'')+'</td><td>'+esc(p.channel||'')+'</td><td class="r">'+eur(p.salePrice)+'</td><td class="r">'+eur(pr)+'</td><td class="r"><button class="btn sm ghost" data-act="unsell" data-two="1" data-id="'+p.id+'">Deshacer</button></td></tr>'}).join('');
-  return '<div class="stack"><div class="bar-head" style="margin:0"><h2>Ventas</h2><button class="btn" data-act="catalog">Catálogo PDF</button></div>'+
+  return '<div class="stack"><div class="bar-head"><h2>Ventas</h2><button class="btn" data-act="catalog">Catálogo PDF</button></div>'+
     '<div class="tiles"><div class="tile"><b>'+eur(inc)+'</b><span>ingresos</span></div><div class="tile"><b>'+eur(cost)+'</b><span>coste de lo vendido</span></div><div class="tile"><b>'+eur(prof)+'</b><span>beneficio</span></div><div class="tile"><b>'+sold.length+'</b><span>piezas vendidas</span></div></div>'+
-    '<section><h3 style="margin-bottom:10px">Terminadas, listas para vender</h3>'+(shelf?'<div class="shelf">'+shelf+'</div>':'<p class="empty">No hay piezas terminadas. Cuando una pase a Terminada aparecerá aquí.</p>')+'</section>'+
-    '<section><h3 style="margin-bottom:10px">Historial</h3>'+(rows?'<div class="tbl-wrap"><table><thead><tr><th>Fecha</th><th>Pieza</th><th>Canal</th><th class="r">Precio</th><th class="r">Beneficio</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="empty">Todavía no hay ventas.</p>')+'</section>'+
+    '<section><h3 class="sec">Terminadas, listas para vender</h3>'+(shelf?'<div class="shelf">'+shelf+'</div>':'<p class="empty">No hay piezas terminadas. Cuando una pase a Terminada aparecerá aquí.</p>')+'</section>'+
+    '<section><h3 class="sec">Historial</h3>'+(rows?'<div class="tbl-wrap"><table><thead><tr><th>Fecha</th><th>Pieza</th><th>Canal</th><th class="r">Precio</th><th class="r">Beneficio</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="empty">Todavía no hay ventas.</p>')+'</section>'+
     (chan?'<section class="panel"><h3>Por canal</h3>'+chan+'</section>':'')+'</div>';
 }
 
@@ -630,7 +630,7 @@ function vAjustes(){
     '<label class="f"><span>Canales de venta</span><textarea class="lines" id="set-channels">'+esc(CHANNELS.join('\n'))+'</textarea></label></div>'+
     '<label class="chk" style="margin-bottom:12px"><input type="checkbox" id="set-kiln"'+(KILN?' checked':'')+'> Usar el diario de hornadas</label>'+
     '<button class="btn primary" data-act="save-shop">Guardar taller</button>'+(s.hideTips?' <button class="btn ghost" data-act="show-tips">Ver primeros pasos</button>':'')+'</section>';
-  return '<div class="stack aj"><div class="bar-head" style="margin:0"><h2>Ajustes</h2></div>'+shop.replace('<section class="panel">','<section class="panel wide">')+
+  return '<div class="stack aj"><div class="bar-head"><h2>Ajustes</h2></div>'+shop.replace('<section class="panel">','<section class="panel wide">')+
     '<section class="panel"><h3>Cálculo de costes</h3><p class="sub" style="margin-bottom:12px">Se aplican a todas las piezas. El precio sugerido es el coste total más el margen.</p><div class="set">'+
     '<label class="f"><span>Tu hora de trabajo (€)</span><input id="set-hourly" inputmode="decimal" value="'+s.hourly+'"></label>'+
     '<label class="f"><span>Gastos fijos por pieza (€)</span><input id="set-fixed" inputmode="decimal" value="'+s.fixed+'"></label>'+
@@ -940,6 +940,25 @@ init();
   dialog{width:min(760px,calc(100% - 48px))}
   .welcome{max-width:720px}
 }
+</style>
+<style>
+/* Sistema tipográfico y de espaciado: mismos tamaños en todas las secciones */
+:root{--fs-page:1.75rem;--fs-sec:1.15rem;--fs-item:1rem;--fs-sub:.9rem;--fs-label:.8rem;--gap:20px}
+@media (min-width:1000px){:root{--fs-page:2rem;--gap:24px}}
+.bar-head{margin:0 0 var(--gap);min-height:44px}
+.stack{gap:var(--gap)}
+.stack>.bar-head{margin:0}
+.bar-head h2,.welcome h2{font-size:var(--fs-page);font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.panel h3,h3.sec{font-size:var(--fs-sec);font-weight:700;margin:0 0 12px}
+.stg summary{font-size:var(--fs-sec)}
+.card h4,.mat h3,.fire h3{font-size:var(--fs-item);font-weight:700}
+#dform h2{font-size:1.35rem}
+.sub,.empty,.none,.tile span,.legend,.chrow{font-size:var(--fs-sub)}
+.f>span,.mini dt,th,.pk small,.foot-note{font-size:var(--fs-label)}
+.tile b{font-size:2rem}
+.buy{margin-bottom:var(--gap)}
+.chips{margin-bottom:16px}
+.list{gap:12px}
 </style>
 </body>
 </html>
