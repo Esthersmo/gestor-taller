@@ -988,7 +988,7 @@ init();
 @media (min-width:1000px){.tabs a{gap:12px}}
 input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 .brand{align-items:center}.brand .logo{width:32px;height:32px;flex:none;border-radius:8px}
-@media (min-width:1000px){.brand{align-items:flex-start}.brand .logo{width:44px;height:44px;border-radius:11px;margin-bottom:10px}}
+@media (min-width:1000px){.brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center}.brand .logo{grid-row:1/span 2;width:42px;height:42px;border-radius:10px;margin:0}.brand h1{font-size:1.3rem;line-height:1.15}.brand span{font-size:.85rem}}
 </style>
 </body>
 </html>
