@@ -45,6 +45,7 @@ main{max-width:1080px;margin:0 auto;padding:20px 16px 72px}
   </div>
 </header>
 <p class="note" id="storage" hidden>Tus datos se guardan solo en este navegador y no aparecerán en otro dispositivo. Haz copias de seguridad a menudo desde Ajustes.</p>
+<button type="button" id="theme" aria-label="Cambiar a modo oscuro"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
 <main id="view"></main>
 
 <style>
@@ -629,7 +630,7 @@ function vAjustes(){
     '<label class="f"><span>Canales de venta</span><textarea class="lines" id="set-channels">'+esc(CHANNELS.join('\n'))+'</textarea></label></div>'+
     '<label class="chk" style="margin-bottom:12px"><input type="checkbox" id="set-kiln"'+(KILN?' checked':'')+'> Usar el diario de hornadas</label>'+
     '<button class="btn primary" data-act="save-shop">Guardar taller</button>'+(s.hideTips?' <button class="btn ghost" data-act="show-tips">Ver primeros pasos</button>':'')+'</section>';
-  return '<div class="stack"><div class="bar-head" style="margin:0"><h2>Ajustes</h2></div>'+shop+
+  return '<div class="stack aj"><div class="bar-head" style="margin:0"><h2>Ajustes</h2></div>'+shop.replace('<section class="panel">','<section class="panel wide">')+
     '<section class="panel"><h3>Cálculo de costes</h3><p class="sub" style="margin-bottom:12px">Se aplican a todas las piezas. El precio sugerido es el coste total más el margen.</p><div class="set">'+
     '<label class="f"><span>Tu hora de trabajo (€)</span><input id="set-hourly" inputmode="decimal" value="'+s.hourly+'"></label>'+
     '<label class="f"><span>Gastos fijos por pieza (€)</span><input id="set-fixed" inputmode="decimal" value="'+s.fixed+'"></label>'+
@@ -887,8 +888,54 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='ph-in'){addPhotos(e.target.files);e.target.value=''}});
 window.addEventListener('hashchange',function(){render();window.scrollTo(0,0)});
 
+(function(){
+  var K='taller-tema',root=document.documentElement,mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':!!(mq&&mq.matches)}
+  function sync(){var d=isDark();if(d)root.setAttribute('data-dark','');else root.removeAttribute('data-dark');var b=$('#theme');b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');b.title=d?'Modo claro':'Modo oscuro'}
+  try{var t=localStorage.getItem(K);if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+  $('#theme').addEventListener('click',function(){var t=isDark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}sync()});
+  if(mq&&mq.addEventListener)mq.addEventListener('change',sync);
+  sync();
+})();
 init();
 })();
 </script>
+<style>
+/* Botón de tema */
+#theme{position:fixed;top:10px;right:12px;z-index:6;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
+#theme:hover{border-color:var(--accent);color:var(--accent)}
+#theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#theme .sun{display:none}
+:root[data-dark] #theme .sun{display:block}:root[data-dark] #theme .moon{display:none}
+.brand{padding-right:52px}
+@media (min-width:1000px){#theme{top:18px;right:24px}.brand{padding-right:10px}}
+/* Responsive: tableta y ordenador */
+.card .pill{align-self:flex-start}
+@media (min-width:700px){
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
+  .shelf{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+}
+@media (min-width:1000px){
+  body{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;min-height:100vh}
+  .top{grid-column:1;grid-row:1/span 2;position:sticky;top:0;height:100vh;overflow:auto;border-bottom:0;border-right:1px solid var(--line);background:var(--surface)}
+  .top-in{padding:28px 14px;max-width:none}
+  .brand{flex-direction:column;gap:2px;padding:0 10px}
+  .brand h1{font-size:1.6rem}
+  .tabs{flex-direction:column;gap:2px;margin:28px 0 0;padding:0;overflow:visible}
+  .tabs a{border-bottom:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;padding:10px 14px}
+  .tabs a:hover{background:var(--soft);color:var(--ink)}
+  .tabs a[aria-current="page"]{border-left-color:var(--accent);background:var(--soft)}
+  .note{grid-column:2;max-width:none;margin:0;padding:14px 40px 0}
+  main{grid-column:2;width:100%;max-width:1280px;margin:0;padding:32px 40px 80px}
+  .bar-head h2{font-size:1.8rem}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tile b{font-size:2.2rem}
+  .shelf{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .aj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  .aj>.bar-head,.aj>.wide{grid-column:1/-1}
+  dialog{width:min(760px,calc(100% - 48px))}
+  .welcome{max-width:720px}
+}
+</style>
 </body>
 </html>
