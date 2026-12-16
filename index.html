@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestor de taller</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b2542e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -40,7 +44,7 @@ main{max-width:1080px;margin:0 auto;padding:20px 16px 72px}
 </style>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><h1 id="b-name">Mi taller</h1><span id="b-craft">cerámica y artesanía</span></div>
+    <div class="brand"><img class="logo" src="icon.svg" alt="" width="32" height="32"><h1 id="b-name">Mi taller</h1><span id="b-craft">cerámica y artesanía</span></div>
     <nav class="tabs" aria-label="Secciones" id="tabs"></nav>
   </div>
 </header>
@@ -983,6 +987,8 @@ init();
 }
 @media (min-width:1000px){.tabs a{gap:12px}}
 input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+.brand{align-items:center}.brand .logo{width:32px;height:32px;flex:none;border-radius:8px}
+@media (min-width:1000px){.brand{align-items:flex-start}.brand .logo{width:44px;height:44px;border-radius:11px;margin-bottom:10px}}
 </style>
 </body>
 </html>
